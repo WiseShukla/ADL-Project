@@ -2,7 +2,7 @@
 
 CDPS, 4-shot, mean over seeds 1–3, top-1 accuracy (%). *a* = test images redacted, labelled photos clean; *b* = labelled photos redacted too (other positions). † = leaks hidden content (fails the swap test by construction: blurred / block-averaged values are computed from the hidden pixels). Gray, black, LaMa, ours and the mask-free fix depend on visible pixels only. Built by main_table.py from main_eval.py.
 
-**Check:** at 20% squares, 48 of 48 (method, backbone, dataset) results from this pipeline are identical (accuracy, λ, patch-only and text-only, every seed, a and b) to the earlier runs (idea.py, novelty.py).
+**Check:** at 20% squares, 48 of 48 (method, backbone, dataset) results from this pipeline are identical (accuracy, λ, patch-only and text-only, every seed, a and b) to the earlier runs (idea.py, maskfree_fix.py).
 
 ## Redaction level sweep — OpenCLIP ViT-B/16, LAION-2B (paper's backbone), test images redacted (a)
 

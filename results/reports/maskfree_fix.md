@@ -1,4 +1,4 @@
-# Exploratory experiments (beyond the proposal)
+# Why painting fails, and the mask-free fix (experiments/maskfree_fix.py)
 
 Paper's backbone (OpenCLIP ViT-B/16, LAION-2B), 20% square, 4-shot unless stated; accuracy in %.
 
@@ -146,7 +146,7 @@ No mask is used; the rule is applied to every image. *a* = test images redacted,
 - **sinkL2**: patch tokens > 3× the image's median norm removed after layer 2.
 - **combo**: flat cells or > 3× tokens, removed after layer 2.
 
-A cell is *flat* when every pixel is identical within each colour channel (one solid colour). The first version of this check also required the three channels to be equal, so it caught only gray and missed black; those runs are kept in novelty.json as *_v1 and replaced here.
+A cell is *flat* when every pixel is identical within each colour channel (one solid colour). The first version of this check also required the three channels to be equal, so it caught only gray and missed black; those runs are kept in the results file as *_v1 and replaced here.
 
 ### OpenCLIP ViT-B/16, LAION-2B (paper's backbone)
 

@@ -4,7 +4,7 @@ The same photo is classified five ways: clean; with a gray box; with a black box
 50% hidden are dropped before the transformer); and with the mask-free fix (painted cells found without the mask
 after layer 2). The script prints what happens at every step and saves one picture per step.
 
-It calls exactly the functions the experiments use (src/occlusion.py, src/cdps_inproc.py, experiments/novelty.py
+It calls exactly the functions the experiments use (src/occlusion.py, src/cdps_inproc.py, experiments/maskfree_fix.py
 and the authors' CDPS code), so what it shows on one photo is what produced the report's numbers. The box is the
 one the benchmark uses for this photo (test positions, seed 0); the labelled photos are clean (setting a).
 
@@ -47,8 +47,8 @@ ap.add_argument("--out", default="demo_out")
 ap.add_argument("--find", type=int, default=0, help="instead: scan this many photos from --index for good examples")
 args = ap.parse_args()
 
-# The mask-free fix (experiments/novelty.py), installed on top of our token drop as experiments/main_eval.py does.
-NOV = ci.repo_functions(os.path.join(HERE, "..", "experiments", "novelty.py"))
+# The mask-free fix (experiments/maskfree_fix.py), installed on top of our token drop as experiments/main_eval.py does.
+NOV = ci.repo_functions(os.path.join(HERE, "..", "experiments", "maskfree_fix.py"))
 _prev_forward = CDPS_clip.transformer.VisionTransformer.forward
 
 

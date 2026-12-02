@@ -1,4 +1,4 @@
-"""Exploratory experiments beyond the proposal (paper's backbone, 20% square, 4-shot unless stated).
+"""Why painting fails, and the mask-free fix; plus two side checks (paper's backbone, 20% square, 4-shot unless stated).
 
 Stages (run from the CDPS repo dir; results merge into --out):
   einsum    the two runs that differed from the paper (Cars 4-shot seed 3, DTD 16-shot seed 3) with the

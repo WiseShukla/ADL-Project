@@ -11,7 +11,7 @@ clean, b = labelled photos redacted the same way (test positions seed 0, labelle
              ours              mask-aware CDPS: tokens of cells > 50% hidden dropped before attention, hidden
                                pixels of kept cells set to the visible mean (passes the swap test)
              mf_gray, mf_black the mask-free fix on gray / black images (no mask used): cells of one solid
-                               colour or tokens > 3x the image's median norm removed after layer 2 (novelty.py
+                               colour or tokens > 3x the image's median norm removed after layer 2 (maskfree_fix.py
                                "combo"), applied to every image, the clean labelled photos of (a) included
   origres  20% square redacted in the original photo, before resize + centre crop (as swap_audit.py part B):
              gray_orig, black_orig  unmodified CDPS
@@ -60,8 +60,8 @@ CACHE = os.path.expanduser("~/cdps-work/cache_u8")
 res = json.load(open(args.out)) if os.path.exists(args.out) else {}
 res.update({"model_cfg": args.model_cfg, "dataset": args.dataset, "shot": 4})
 
-# the mask-free forward pass (novelty.py), installed on top of cdps_inproc's token drop
-NOV = ci.repo_functions(os.path.join(HERE, "novelty.py"))
+# the mask-free forward pass (maskfree_fix.py), installed on top of cdps_inproc's token drop
+NOV = ci.repo_functions(os.path.join(HERE, "maskfree_fix.py"))
 _prev_forward = CDPS_clip.transformer.VisionTransformer.forward
 
 

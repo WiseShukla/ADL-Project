@@ -37,7 +37,7 @@ python ../demo/pipeline_demo.py --dataset stanford_cars --find 60               
 | `CDPS/` (not in this repo) | The authors' repository, **unmodified**: `git clone https://github.com/VICO-UoE/CDPS` (see `REPRODUCE.md`). All our changes are applied in memory by our scripts. |
 | `src/` | Shared code. `occlusion.py`: redaction masks and fills, token dropping, LaMa wrapper. `cdps_inproc.py`: the CDPS pipeline run in-process with the repo's own functions (plus the one-line einsum memory fix). `ttr.py`: test-time registers (Jiang et al., NeurIPS 2025) with the authors' published neurons for OpenCLIP B/16 and L/14. |
 | `experiments/` | One script per study (below). Each writes a JSON of results. |
-| `results/reports/` | The project report (Word), `assessment.md` (baselines + first results), `novelty.md` (mechanism + mask-free fix), `main_eval.md` (full benchmark), `per_seed.md` (headline numbers by seed), `FEASIBILITY.md` (first check). |
+| `results/reports/` | The project report (Word), `assessment.md` (baselines + first results), `maskfree_fix.md` (why gray fails + the mask-free fix), `main_eval.md` (full benchmark), `per_seed.md` (headline numbers by seed), `FEASIBILITY.md` (first check). |
 | `results/figures/` | The report's figures. |
 
 ## The experiments
@@ -47,7 +47,7 @@ python ../demo/pipeline_demo.py --dataset stanford_cars --find 60               
 | `experiments/baselines.py` | Zero-shot CLIP, Tip-Adapter, GDA, CDPS on clean photos; 1/2/4/8/16 shots × 3 seeds. Backbones: ViT-B/16 (LAION-2B and OpenAI), ViT-B/32 and ViT-L/14 (LAION-2B; ViT-B/32 needs `CDPS_TOPK=5`) |
 | `experiments/idea.py` | 20% redaction: gray, black, ours, any-overlap drop, blank-token, LaMa, post-encoding removal |
 | `experiments/swap_audit.py` | Swap test (does anything hidden leak?), at 224 px and on the original photo |
-| `experiments/novelty.py` | Why painting fails (token sizes, attention), the mask-free fix, spread-out patch selection |
+| `experiments/maskfree_fix.py` | Why painting fails (token sizes, attention) and the mask-free fix; also two side checks (the einsum rewrite, spread-out patch selection) |
 | `experiments/main_eval.py` | Full benchmark: 5/10/15/20% squares, 20% blobs, 8 fills, original-resolution redaction, matched redaction positions, cost; test-time registers and ViT-L/14 |
 | `experiments/dinov2_eval.py` | DINOv2 ViT-B/14 without / with trained registers at 20% |
 | `experiments/unsafe2safe.py` | Real-world test: 2,907 COCO photos with people hidden by their outlines, compared with the Unsafe2Safe anonymised photos |
@@ -70,7 +70,7 @@ We used PyTorch 2.8 with CUDA on an RTX 3090 (24 GB).
 
 - **Exactness checks.** `main_eval.py` checks that its cached images equal the repo's data loader bit for bit, and
   that its fast attention-mask step equals the repo's `get_mask` (it compares the first 64 images of every pass).
-  Its 20% results are identical to `idea.py` / `novelty.py` (48 of 48).
+  Its 20% results are identical to `idea.py` / `maskfree_fix.py` (48 of 48).
 - **Image cache.** `main_eval.py` keeps resized images as uint8 in `~/cdps-work/cache_u8` (about 3 GB). Safe to delete;
   it is rebuilt on the next run.
 - **Repo fixes, applied in memory only.** The einsum rewrite of the patch scoring (16-shot fits in 24 GB, identical
