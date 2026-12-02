@@ -16,10 +16,24 @@ The whole method lives in five files; everything else reuses them.
 | `CDPS/extract_features_masks.py` (authors') | `get_mask`: candidate patches from last-layer attention |
 | `CDPS/cdps_classification.py` (authors') | Representative patches, patch scores, and the λ mix with the text score |
 
+## Demo: one photo through the whole pipeline
+
+`demo/pipeline_demo.py` classifies one test photo five ways (clean, gray box, black box, ours, mask-free fix) and
+prints every step: the box and the cells it hides, token sizes after layer 2, where the model looks, which patches
+CDPS picks, the text and patch scores, λ and the prediction. It saves one picture per step plus an overview, and
+the true class's representative patches. It calls the same functions as the experiments.
+
+```bash
+cd CDPS                                                     # the authors' repo, datasets and weights prepared
+python ../demo/pipeline_demo.py --dataset stanford_cars --index 8 --out demo_out   # ~20 s on an RTX 3090
+python ../demo/pipeline_demo.py --dataset stanford_cars --find 60                   # photos where gray fails and ours works
+```
+
 ## Layout
 
 | Folder | What is in it |
 |---|---|
+| `demo/` | `pipeline_demo.py`: the one-photo walkthrough above. |
 | `CDPS/` (not in this repo) | The authors' repository, **unmodified**: `git clone https://github.com/VICO-UoE/CDPS` (see `REPRODUCE.md`). All our changes are applied in memory by our scripts. |
 | `src/` | Shared code. `occlusion.py`: redaction masks and fills, token dropping, LaMa wrapper. `cdps_inproc.py`: the CDPS pipeline run in-process with the repo's own functions (plus the one-line einsum memory fix). `ttr.py`: test-time registers (Jiang et al., NeurIPS 2025) with the authors' published neurons for OpenCLIP B/16 and L/14. |
 | `experiments/` | One script per study (below). Each writes a JSON of results. |
